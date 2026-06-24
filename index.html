@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Inventario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+    <header>
+      <h1>📊 Control de Inventario</h1>
+      <p class="subtitle">Registra entradas y salidas · Exporta e importa JSON</p>
+    </header>
+
+    <div class="top-row">
+      <!-- Formulario -->
+      <div class="card form-card">
+        <h2>Registro de movimiento</h2>
+        <form id="inventarioForm">
+          <label for="producto">Producto</label>
+          <input type="text" id="producto" placeholder="Nombre del producto" required>
+
+          <label for="precio">Precio unitario ($)</label>
+          <input type="number" id="precio" min="0" placeholder="0" required>
+
+          <label for="tipo">Tipo</label>
+          <div class="toggle-row">
+            <label class="toggle-opt">
+              <input type="radio" name="tipo" value="entrada" checked> Entrada
+            </label>
+            <label class="toggle-opt">
+              <input type="radio" name="tipo" value="salida"> Salida
+            </label>
+          </div>
+
+          <label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" min="1" placeholder="0" required>
+
+          <button type="submit">Guardar movimiento</button>
+        </form>
+      </div>
+
+      <!-- Resumen -->
+      <div class="card summary-card">
+        <h2>Valor total en inventario</h2>
+        <div class="big-total" id="totalInventario">$0</div>
+        <div class="action-btns">
+          <button id="exportar" class="btn-secondary">⬇ Exportar JSON</button>
+          <label class="btn-secondary import-lbl">
+            ⬆ Importar JSON
+            <input type="file" id="importarArchivo" accept=".json">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="card">
+      <h2>Inventario actual</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Entradas</th>
+              <th>Salidas</th>
+              <th>Saldo</th>
+              <th>Valor total</th>
+            </tr>
+          </thead>
+          <tbody id="tablaInventario"></tbody>
+        </table>
+        <p id="tableEmpty" class="table-empty">Sin registros aún.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Desarrollado por <strong>Esteban Escobar</strong></footer>
+  <script src="codigo.js"></script>
+</body>
+</html>

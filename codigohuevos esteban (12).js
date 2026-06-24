@@ -1,0 +1,18 @@
+let d1, d2, d3, d4, d5, d6, num, coc;
+num = prompt("digite un numero de 6 cifras");
+d6 = num % 10;
+coc = Math.trunc(num/ 10);
+d5 = num % 10;
+coc = Math.trunc(num/ 10);
+d4 = num % 10;
+coc = Math.trunc(num/ 10);
+d3 = num % 10;
+coc = Math.trunc(num/ 10);
+d2 = num % 10;
+coc = Math.trunc(num/ 10);
+d1 = num % 10;
+coc = Math.trunc(coc/ 10);
+document.write(d6 + "" + d5 + "" + d4 + "" + d3 + "" + d2 + "" + d1);
+document.write("la suma de las cifras centrales es:" (d3+d4));
+document.write("el resultado de la multiplicacion es:" (d1*d6));
+document.write("la resta es:" + (d2-d5));
